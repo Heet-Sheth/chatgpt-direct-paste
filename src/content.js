@@ -1,16 +1,27 @@
+function getComposerBox() {
+  return (
+    document.querySelector('div.ProseMirror[data-composer-markdown][contenteditable="true"]') ||
+    document.querySelector('div.ProseMirror[role="textbox"][contenteditable="true"]') ||
+    document.querySelector('div.ProseMirror[contenteditable="true"]')
+  );
+}
+
 document.addEventListener(
   "paste",
   (event) => {
     const target = event.target;
     if (!target || !(target instanceof HTMLElement)) return;
 
-    // 1. Ensure the paste occurs inside ChatGPT's prompt input area
-    const isPromptBox =
-      target.id === "prompt-textarea" ||
-      Boolean(target.closest("#prompt-textarea")) ||
+    const composer = getComposerBox();
+    if (!composer) return;
+
+    // 1. Ensure the paste is targeting the ChatGPT composer (either directly or via ChatGPT's window paste router)
+    const isComposerPaste =
+      target === composer ||
+      composer.contains(target) ||
       target.isContentEditable;
 
-    if (!isPromptBox) return;
+    if (!isComposerPaste) return;
 
     const clipboard = event.clipboardData;
     if (!clipboard) return;
@@ -27,8 +38,10 @@ document.addEventListener(
     event.preventDefault();
     event.stopImmediatePropagation();
 
-    // 5. Insert text directly into the active editor so React/ProseMirror updates state cleanly
+    // 5. Focus the ProseMirror composer, insert text inline, and ensure focus remains at the end
+    composer.focus();
     document.execCommand("insertText", false, plainText);
+    composer.focus();
   },
   true, // Capture phase: runs before ChatGPT's own event listeners
 );

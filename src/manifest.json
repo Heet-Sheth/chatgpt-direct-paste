@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ChatGPT Direct Text Paste",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Pastes clipboard text directly into ChatGPT's prompt input instead of converting large text into a file attachment.",
   "homepage_url": "https://github.com/Heet-Sheth/chatgpt-direct-paste",
   "icons": {
@@ -24,7 +24,7 @@
   ],
   "browser_specific_settings": {
     "gecko": {
-      "id": "chatgpt-direct-paste@Heet Sheth.github.io",
+      "id": "chatgpt-direct-paste@Heet-Sheth.github.io",
       "strict_min_version": "109.0",
       "data_collection_permissions": {
         "required": [
